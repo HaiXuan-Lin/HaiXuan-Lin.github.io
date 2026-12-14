@@ -10,6 +10,7 @@
     link_label - label for the generic fallback link / GitHub / View HTML / Render badge
     overleaf   - explicit Overleaf project url (skips auto-detection)
     pdf        - explicit pdf url/path
+    additional_pdfs - list of extra PDF badges with url and label fields
     pdf_label  - label for the PDF badge (default "PDF")
     github     - explicit GitHub repo url (skips auto-detection)
     html       - explicit LaTeXML HTML page url/path (skips auto-detection)
@@ -50,6 +51,10 @@
     {%- assign _generic_url = nil -%}
   {%- endif -%}
 {%- endif -%}
-{%- if _overleaf or _pdf or _github or _html or _render or _arxiv or _generic_url -%}
-  {%- if include.sep -%}{{ include.sep }}{%- endif -%}<span class="badge-row">{%- if _overleaf -%}{% include badges/overleaf.html url=_overleaf %}{%- endif -%}{%- if _pdf -%}{% include badges/pdf.html url=_pdf label=_pdf_label %}{%- endif -%}{%- if _html -%}{% include badges/html.html url=_html label=_html_label %}{%- endif -%}{%- if _github -%}{% include badges/github.html url=_github label=_generic_label %}{%- endif -%}{%- if _render -%}{% include badges/render.html url=_render label=_render_label %}{%- endif -%}{%- if _arxiv -%}{% include badges/arxiv.html id=_arxiv %}{%- endif -%}{%- if _generic_url -%}<a class="badge-link badge-link--plain btn btn--small" href="{{ _generic_url }}" rel="noopener noreferrer">{{ _generic_label | default: "Link" }}</a>{%- endif -%}</span>
+{%- if _overleaf or _pdf or include.additional_pdfs or _github or _html or _render or _arxiv or _generic_url -%}
+  {%- if include.sep -%}{{ include.sep }}{%- endif -%}<span class="badge-row">{%- if _overleaf -%}{% include badges/overleaf.html url=_overleaf %}{%- endif -%}{%- if _pdf -%}{% include badges/pdf.html url=_pdf label=_pdf_label %}{%- endif -%}
+    {%- for pdf in include.additional_pdfs -%}
+      {% include badges/pdf.html url=pdf.url label=pdf.label %}
+    {%- endfor -%}
+    {%- if _html -%}{% include badges/html.html url=_html label=_html_label %}{%- endif -%}{%- if _github -%}{% include badges/github.html url=_github label=_generic_label %}{%- endif -%}{%- if _render -%}{% include badges/render.html url=_render label=_render_label %}{%- endif -%}{%- if _arxiv -%}{% include badges/arxiv.html id=_arxiv %}{%- endif -%}{%- if _generic_url -%}<a class="badge-link badge-link--plain btn btn--small" href="{{ _generic_url }}" rel="noopener noreferrer">{{ _generic_label | default: "Link" }}</a>{%- endif -%}</span>
 {%- endif -%}

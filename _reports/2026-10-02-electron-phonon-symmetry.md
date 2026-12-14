@@ -7,6 +7,9 @@ link: "https://www.overleaf.com/project/6abcb854d7ec59dc6f8a270a/share#787f04b12
 link_label: "View Overleaf Project"
 download_label: "View PDF"
 download_link: "/files/Electron_Phonon_Interaction__From_a_Symmetry_Point_of_View.pdf"
+additional_pdfs:
+  - url: "/files/IMPRS-electron-phonon-interaction.pdf"
+    label: "IMPRS PDF"
 ---
 
 In this interview, I discussed the exciton-phonon interaction using representation theory, which determines symmetry-forced zero points and relevant phonon modes.

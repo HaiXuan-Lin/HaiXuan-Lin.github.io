@@ -45,7 +45,7 @@
         {% elsif post.collection == 'projects' %}
           <p>{% if post.project_type %}{{ post.project_type }}{% endif %}{% if post.date %}{% if post.project_type %} · {% endif %}{{ post.date | date: "%Y" }}{% endif %}{% include badges/row.html link=post.link link_label=post.link_label pdf=post.download_link pdf_label=post.download_label arxiv=post.arxiv sep=" · " %}</p>
         {% elsif post.collection == 'reports' %}
-          <p>{% if post.presence_type %}{{ post.presence_type }}{% endif %}{% if post.date %}{% if post.presence_type %} · {% endif %}{{ post.date | date: "%Y" }}{% endif %}{% include badges/row.html link=post.link link_label=post.link_label pdf=post.download_link pdf_label=post.download_label arxiv=post.arxiv sep=" · " %}</p>
+          <p>{% if post.presence_type %}{{ post.presence_type }}{% endif %}{% if post.date %}{% if post.presence_type %} · {% endif %}{{ post.date | date: "%Y" }}{% endif %}{% include badges/row.html link=post.link link_label=post.link_label pdf=post.download_link pdf_label=post.download_label additional_pdfs=post.additional_pdfs arxiv=post.arxiv sep=" · " %}</p>
         {% elsif post.collection == 'blogs' %}
           <p>{% if post.presence_type %}{{ post.presence_type }}{% endif %}{% if post.date %}{% if post.presence_type %} · {% endif %}{{ post.date | date: "%Y" }}{% endif %}{% include badges/row.html link=post.link link_label=post.link_label pdf=post.download_link pdf_label=post.download_label arxiv=post.arxiv sep=" · " %}</p>
         {% elsif post.collection == 'toolkits' %}
